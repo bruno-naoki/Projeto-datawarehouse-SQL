@@ -15,7 +15,7 @@ Com objetivo de demonstrar a criação de um data warehouse projetado para um pr
 
 A arquitetura de dados deste projeto segue a **Arquitetura Medalhão**, dividida nas camadas **Bronze**, **Silver** e **Gold**:
 
-* **Camada Bronze:** Armazena dados brutos exatamente como vêm dos sistemas de origem (*as-is*). Os dados são ingeridos de arquivos CSV para um banco de dados SQL Server.
+* **Camada Bronze:** Armazena dados brutos exatamente como vêm dos sistemas de origem (*as-is*). Os dados são inseridos de arquivos CSV para um banco de dados PostgreSQL.
 * **Camada Silver:** Esta camada inclui processos de limpeza, padronização e normalização de dados para preparar os dados para análise.
 * **Camada Gold:** Abriga dados prontos para o negócio, modelados em um *star schema* necessário para relatórios e *analytics*.
 
@@ -62,7 +62,7 @@ Este projeto envolve:
 
 ## Áreas de Destaque
 
-Este repositório é um excelente recurso para profissionais e estudantes que buscam demonstrar experiência em:
+Este repositório busca demonstrar experiência em:
 
 * Desenvolvimento SQL
 * Arquitetura de Dados
