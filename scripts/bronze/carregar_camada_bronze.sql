@@ -1,3 +1,26 @@
+
+/*
+===============================================================================
+Procedure: Carregar Camada Bronze (Origem CSV -> Bronze)
+===============================================================================
+Objetivo do Script:
+    Carrega os dados de arquivos CSV externos para as tabelas do schema
+    'bronze' no PostgreSQL.
+
+Acoes Executadas:
+    - Trunca (TRUNCATE) as tabelas da camada Bronze antes da carga.
+    - Carrega os dados dos arquivos CSV usando COPY no PostgreSQL.
+
+Parametros:
+    Nenhum.
+    Esta procedure nao recebe parametros nem retorna valores.
+
+Exemplo de Uso:
+    CALL bronze.carregar_bronze();
+===============================================================================
+*/
+
+
 CREATE OR REPLACE PROCEDURE bronze.carregar_bronze()
 LANGUAGE plpgsql
 AS $$
@@ -25,7 +48,7 @@ BEGIN
 
 		RAISE NOTICE '>> Inserindo dados em : bronze.crm_cliente_info';
 		COPY bronze.crm_cliente_info
-		FROM 'C:\Users\novop\Documents\sql-data-warehouse-project\datasets\fonte_crm\cliente_info.csv'
+		FROM 'C:\sql-data-warehouse-project\datasets\fonte_crm\cliente_info.csv'
 		WITH (
 			HEADER true,
 			DELIMITER ',',
@@ -44,7 +67,7 @@ BEGIN
 
 		RAISE NOTICE '>> Inserindo dados em : bronze.crm_produto_info';
 		COPY bronze.crm_produto_info
-		FROM 'C:\Users\novop\Documents\sql-data-warehouse-project\datasets\fonte_crm\produto_info.csv'
+		FROM 'C:\sql-data-warehouse-project\datasets\fonte_crm\produto_info.csv'
 		WITH (
 			HEADER true,
 			DELIMITER ',',
@@ -63,7 +86,7 @@ BEGIN
 
 		RAISE NOTICE '>> Inserindo dados em : bronze.crm_detalhes_vendas';
 		COPY bronze.crm_detalhes_vendas
-		FROM 'C:\Users\novop\Documents\sql-data-warehouse-project\datasets\fonte_crm\detalhes_vendas.csv'
+		FROM 'C:\sql-data-warehouse-project\datasets\fonte_crm\detalhes_vendas.csv'
 		WITH (
 			HEADER true,
 			DELIMITER ',',
@@ -86,7 +109,7 @@ BEGIN
 
 		RAISE NOTICE '>> Inserindo dados em : bronze.erp_cliente_az12';
 		COPY bronze.erp_cliente_az12
-		FROM 'C:\Users\novop\Documents\sql-data-warehouse-project\datasets\fonte_erp\erp_cliente_az12.csv'
+		FROM 'C:\sql-data-warehouse-project\datasets\fonte_erp\erp_cliente_az12.csv'
 		WITH (
 			HEADER true,
 			DELIMITER ',',
@@ -105,7 +128,7 @@ BEGIN
 
 		RAISE NOTICE '>> Inserindo dados em : bronze.erp_localizacao_a101';
 		COPY bronze.erp_localizacao_a101
-		FROM 'C:\Users\novop\Documents\sql-data-warehouse-project\datasets\fonte_erp\erp_localizacao_a101.csv'
+		FROM 'C:\sql-data-warehouse-project\datasets\fonte_erp\erp_localizacao_a101.csv'
 		WITH (
 			HEADER true,
 			DELIMITER ',',
@@ -124,7 +147,7 @@ BEGIN
 
 		RAISE NOTICE '>> Inserindo dados em : bronze.erp_produto_categoria_g1v2';
 		COPY bronze.erp_produto_categoria_g1v2
-		FROM 'C:\Users\novop\Documents\sql-data-warehouse-project\datasets\fonte_erp\erp_produto_categoria_g1v2.csv'
+		FROM 'C:\sql-data-warehouse-project\datasets\fonte_erp\erp_produto_categoria_g1v2.csv'
 		WITH (
 			HEADER true,
 			DELIMITER ',',
