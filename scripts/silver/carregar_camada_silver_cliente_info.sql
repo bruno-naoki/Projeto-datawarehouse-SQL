@@ -33,7 +33,7 @@ BEGIN
 				ROW_NUMBER() OVER (PARTITION BY cliente_id ORDER BY cliente_data_criacao DESC) AS flag
 			FROM bronze.crm_cliente_info
 			WHERE cliente_id IS NOT NULL
-		)t WHERE flag = 1
+		)t WHERE flag = 1;
 
 END
 $$;
