@@ -15,9 +15,43 @@ Com objetivo de demonstrar a criação de um data warehouse projetado para um pr
 
 A arquitetura de dados deste projeto segue a **Arquitetura Medalhão**, dividida nas camadas **Bronze**, **Silver** e **Gold**:
 
+![Arquitetura de dados](docs/Arquiteturadedados.png)
+
 * **Camada Bronze:** Armazena dados brutos exatamente como vêm dos sistemas de origem (*as-is*). Os dados são inseridos de arquivos CSV para um banco de dados PostgreSQL.
 * **Camada Silver:** Esta camada inclui processos de limpeza, padronização e normalização de dados para preparar os dados para análise.
 * **Camada Gold:** Abriga dados prontos para o negócio, modelados em um *star schema* necessário para relatórios e *analytics*.
+
+## Estrutura do Repositório
+
+
+Projeto-datawarehouse-SQL/
+├── datasets/
+├── docs/
+│   ├── Arquitetura de dados.png
+│   ├── DataMartModeloEsquemaEstrela.drawio.png
+│   ├── dicionario_colunas_dados.md
+│   ├── fluxodedados.drawio.png
+│   ├── Goldexploracaoentidades.drawio.png
+│   ├── Padrões de nomenclatura.md
+│   └── RelacionamentoDeTabelas.drawio.png
+├── scripts/
+│   ├── bronze/
+│   │   ├── carregar_camada_bronze.sql
+│   │   └── ddl_camada_bronze.sql
+│   ├── gold/
+│   └── silver/
+│    ├── ChecarDATASINVALIDASiniciofim.sql
+│    ├── ChecarDATASINVALIDASsilvercliente.sql
+│    ├── ChecarDATASPEDIDOSinconsistenciacomoutrasdatas.sql
+│    ├── ChecarESPACOSindesejados.sql
+│    ├── ChecarNULOSouPKduplicados.sql
+│    ├── ChecarNUMEROSNEGATIVOSeNULOS.sql
+│    ├── ChecarVALORSePRECOSvaloresnegativoseinconsistencias.sql
+│    ├── criar tabelas.sql
+│    ├── PegarCOLUNASNOMESdetabelas.sql
+│    └── verificarPADRONIZAÇÃOeconsistenciadecolunas.sql
+├── LICENSE
+└── README.md
 
 ---
 
