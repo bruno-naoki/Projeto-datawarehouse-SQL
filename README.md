@@ -23,7 +23,7 @@ A arquitetura de dados deste projeto segue a **Arquitetura Medalhão**, dividida
 
 ## Estrutura do Repositório
 
-
+```text
 Projeto-datawarehouse-SQL/
 ├── datasets/
 ├── docs/
@@ -52,7 +52,7 @@ Projeto-datawarehouse-SQL/
 │    └── verificarPADRONIZAÇÃOeconsistenciadecolunas.sql
 ├── LICENSE
 └── README.md
-
+```
 ---
 
 ## Visão Geral do Projeto
